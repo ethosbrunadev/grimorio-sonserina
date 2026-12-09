@@ -95,8 +95,10 @@ export default function HousePicker({ compact = false }: { compact?: boolean }) 
             return (
               <button key={h.id} onClick={() => pick(h.id)} aria-pressed={sel}
                 className={`w-full shrink-0 snap-center overflow-hidden rounded border bg-card text-left ${sel ? 'border-gold ring-2 ring-gold' : 'border-line'}`}>
-                <span className="block h-20 w-full" style={{ background: `linear-gradient(135deg, ${h.primary}, ${h.deep})` }} />
-                <span className="block p-4">
+                <span className="flex h-20 w-full items-center justify-center" style={{ background: `linear-gradient(135deg, ${h.primary}, ${h.deep})` }}>
+                  <span aria-hidden="true" className="font-deco text-5xl text-white/30">{h.name[0]}</span>
+                </span>
+                <span className="block px-14 py-4">
                   <span className="block font-deco text-xl text-ink">{h.name}</span>
                   <span className="block text-sm text-mute">{h.mascot} — {h.trait}</span>
                   <span className="mt-2 block text-sm italic text-mute">“{h.motto}”</span>
