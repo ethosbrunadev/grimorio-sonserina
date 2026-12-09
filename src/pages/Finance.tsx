@@ -25,7 +25,7 @@ export default function Finance() {
       <section className="card"><h2 className="mb-2 font-title text-gold">Resumo</h2><div>Receitas: <b>{brl(rec)}</b></div><div>Despesas pagas: <b>{brl(paid)}</b></div><div className="mt-2 font-title text-3xl text-gold">{brl(rec - paid)}</div><small>saldo</small></section>
       <section className="card col-span-full">
         <h2 className="mb-2 font-title text-gold">Receitas e despesas por mês</h2>
-        <div className="h-60"><ResponsiveContainer><BarChart data={data}><CartesianGrid strokeDasharray="3 3" stroke="var(--line)" /><XAxis dataKey="mes" stroke="var(--mute)" /><YAxis stroke="var(--mute)" /><Tooltip /><Legend /><Bar dataKey="Receitas" fill="#1d6b50" /><Bar dataKey="Despesas" fill="#B49A5A" /></BarChart></ResponsiveContainer></div>
+        <div className="h-60"><ResponsiveContainer><BarChart data={data}><CartesianGrid strokeDasharray="3 3" stroke="var(--line)" /><XAxis dataKey="mes" stroke="var(--mute)" /><YAxis stroke="var(--mute)" /><Tooltip /><Legend /><Bar dataKey="Receitas" fill="var(--em)" /><Bar dataKey="Despesas" fill="var(--gold)" /></BarChart></ResponsiveContainer></div>
       </section>
       <section className="card col-span-full"><h2 className="mb-2 font-title text-gold">Lançamentos</h2><Collection k="fin" fields={FIN} /></section>
     </div>

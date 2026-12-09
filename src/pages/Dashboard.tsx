@@ -10,7 +10,7 @@ const QUOTES = ['A ambição é a lamparina que acende os corredores mais fundos
 
 export default function Dashboard() {
   const { s, update } = useStore()
-  const now = useNow(), today = iso(now), p = points(s), L = level(p), dl = daysLeft(today)
+  const now = useNow(), today = iso(now), p = points(s), L = level(p, s.house), dl = daysLeft(today)
   const [sel, setSel] = useState(''), [t, setT] = useState(''), [g, setG] = useState(''), [kind, setKind] = useState<Kind>('projeto')
   const h = now.getHours(), greet = h < 12 ? 'Bom dia' : h < 18 ? 'Boa tarde' : 'Boa noite'
   const prog = s.goals.length ? Math.round(s.goals.reduce((a, x) => a + (x.done ? 100 : x.progress), 0) / s.goals.length) : 0
@@ -20,7 +20,7 @@ export default function Dashboard() {
     <div className="space-y-4">
       <section className="relative overflow-hidden border border-gold bg-deep p-6 text-[#e8ebe6]">
         {[['18%', 20], ['30%', 14], ['9%', 24]].map(([r, hh], i) => <span key={i} className="candle absolute top-3 w-1.5 rounded-sm bg-[#d8d2bd]" style={{ right: r as string, height: hh as number, animationDelay: `-${i * 1.7}s` }} />)}
-        <h1 className="font-deco text-3xl text-[#B49A5A]">{greet}, {s.name || 'aspirante'}</h1>
+        <h1 className="font-deco text-3xl text-bright">{greet}, {s.name || 'aspirante'}</h1>
         <p className="mt-1 max-w-prose italic text-[#C0C0C0]">{QUOTES[now.getDate() % QUOTES.length]}</p>
         <div className="mt-3 flex flex-wrap items-center gap-4">
           <span className="font-title text-3xl text-white">{now.toLocaleTimeString('pt-BR')}</span>
@@ -76,7 +76,7 @@ export default function Dashboard() {
         </section>
         <section className="card">
           <h2 className="mb-2 font-title text-gold">Próximos compromissos</h2>
-          {soon.length ? soon.map(x => <div className="row" key={x.id}><span className="chip">{x.date.slice(8)}/{x.date.slice(5, 7)}</span><span>{x.t}</span></div>) : <p className="text-mute">Nada agendado. Dê uma data a uma tarefa.</p>}
+          {soon.length ? soon.map(x => <div className="row" key={i}><span className="chip">{x.date.slice(8)}/{x.date.slice(5, 7)}</span><span>{x.t}</span></div>) : <p className="text-mute">Nada agendado. Dê uma data a um dia no calendário e registre a primeira.</p>}
         </section>
         <section className="card">
           <h2 className="mb-2 font-title text-gold">Conquistas</h2>

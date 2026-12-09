@@ -24,5 +24,5 @@ export function level(p: number, house: HouseId = 'sonserina') {
 export function medals(s: State): [string, boolean][] {
   const dt = s.tasks.filter(t => t.done).length, dg = s.goals.filter(g => g.done).length, p = points(s)
   const perfect = new Set(s.tasks.map(t => t.date).filter(Boolean)).size > 0 && [...new Set(s.tasks.map(t => t.date).filter(Boolean))].some(d => s.tasks.filter(t => t.date === d).every(t => t.done))
-  return [['Primeira tarefa', dt >= 1], ['10 tarefas', dt >= 1], ['Dia perfeito', perfect], ['Primeira meta', dg >= 1], ['100 pontos', p >= 100], ['500 pontos', p >= 500]]
+  return [['Primeira tarefa', dt >= 1], ['10 tarefas', dt >= 10], ['Dia perfeito', perfect], ['Primeira meta', dg >= 1], ['100 pontos', p >= 100], ['500 pontos', p >= 500]]
 }

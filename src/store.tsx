@@ -3,10 +3,12 @@ import type { User } from '@supabase/supabase-js'
 import type { State } from './types'
 import { points } from './lib/points'
 import { supabase } from './lib/supabase'
+import { DEFAULT_HOUSE, isHouseId } from './lib/houses'
 
 const KEY = 'grimorio2027:v2'
 const OLD_KEY = 'sonserina2027:v2' // chave anterior: lida uma vez para não perder dados locais antigos
-const initial: State = { name: '', theme: 'dark', tasks: [], goals: [], c: {}, day: {}, mn: {}, hlog: {} }
+const HOUSE_KEY = 'grimorio2027:house'
+const initial: State = { name: '', theme: 'dark', house: DEFAULT_HOUSE, tasks: [], goals: [], c: {}, day: {}, mn: {}, hlog: {} }
 type Ctx = {
   s: State
   update: (fn: (s: State) => State, msg?: string) => void
@@ -23,7 +25,12 @@ const C = createContext<Ctx | null>(null)
 
 export function StoreProvider({ children }: { children: ReactNode }) {
   const [s, setS] = useState<State>(() => {
-    try { return { ...initial, ...JSON.parse(localStorage.getItem(KEY) ?? localStorage.getItem(OLD_KEY) ?? '{}') } } catch { return initial }
+    try {
+      const raw = JSON.parse(localStorage.getItem(KEY) ?? localStorage.getItem(OLD_KEY) ?? '{}')
+      const savedHouse = localStorage.getItem(HOUSE_KEY)
+      const house = isHouseId(raw.house) ? raw.house : (isHouseId(savedHouse) ? savedHouse : DEFAULT_HOUSE)
+      return { ...initial, ...raw, house }
+    } catch { return initial }
   })
   const [toast, setToast] = useState(''), [user, setUser] = useState<User | null>(null), ready = useRef(false)
   const [hasAccess, setHasAccess] = useState<boolean | null>(null)
@@ -31,7 +38,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const [showRedeem, setShowRedeem] = useState(false)
   const prevUid = useRef<string | null>(null)
   useEffect(() => { try { localStorage.setItem(KEY, JSON.stringify(s)) } catch { /* sem armazenamento */ } }, [s])
-  useEffect(() => { document.documentElement.dataset.theme = s.theme }, [s.theme])
+  useEffect(() => { document.documentElement.dataset.theme = s.theme; document.documentElement.dataset.house = s.house; try { localStorage.setItem(HOUSE_KEY, s.house) } catch { /* sem armazenamento */ } }, [s.theme, s.house])
   useEffect(() => { if (!toast) return; const h = setTimeout(() => setToast(''), 2200); return () => clearTimeout(h) }, [toast])
   // sessão do Supabase
   useEffect(() => {
