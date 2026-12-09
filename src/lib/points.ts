@@ -1,6 +1,6 @@
 import type { Kind, State } from '../types'
 export const KIND: Record<Kind, number> = { projeto: 100, mensal: 200, trimestral: 500 }
-export const LEVELS: [number, string][] = [[0, 'Aprendiz'], [100, 'Ambicioso'], [300, 'Estrategista'], [700, 'Astuto'], [1500, 'Mestre das Serpentes'], [3000, 'Herdeiro de Slytherin']]
+export const LEVELS: [number, string][] = [[0, 'Aprendiz'], [100, 'Ambicioso'], [300, 'Estrategista'], [700, 'Astuto'], [1500, 'Mestre das Serpentes'], [3000, 'Mestre do Grimório']]
 
 /** Código da Serpente: os pontos são sempre derivados dos dados, nunca guardados. */
 export function points(s: State): number {
