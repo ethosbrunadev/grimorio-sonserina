@@ -3,10 +3,9 @@ import { Trash2 } from 'lucide-react'
 import { useStore } from '../store'
 import { KIND, level, medals, points } from '../lib/points'
 import { daysLeft, iso, uid, useNow } from '../lib/dates'
+import { HOUSE_MAP } from '../lib/houses'
 import Calendar from '../components/Calendar'
 import type { Kind } from '../types'
-
-const QUOTES = ['A ambição é a lamparina que acende os corredores mais fundos das masmorras.', 'Quem planeja com astúcia não precisa correr; já chega primeiro.', 'Grandeza se constrói em silêncio, tarefa após tarefa.', 'Disciplina é a magia que não depende de varinha.', 'A serpente não tem pressa, mas nunca perde o rumo.']
 
 export default function Dashboard() {
   const { s, update } = useStore()
@@ -21,7 +20,7 @@ export default function Dashboard() {
       <section className="relative overflow-hidden border border-gold bg-deep p-6 text-[#e8ebe6]">
         {[['18%', 20], ['30%', 14], ['9%', 24]].map(([r, hh], i) => <span key={i} className="candle absolute top-3 w-1.5 rounded-sm bg-[#d8d2bd]" style={{ right: r as string, height: hh as number, animationDelay: `-${i * 1.7}s` }} />)}
         <h1 className="font-deco text-3xl text-bright">{greet}, {s.name || 'aspirante'}</h1>
-        <p className="mt-1 max-w-prose italic text-[#C0C0C0]">{QUOTES[now.getDate() % QUOTES.length]}</p>
+        <p className="mt-1 max-w-prose italic text-[#C0C0C0]">{(HOUSE_MAP[s.house] ?? HOUSE_MAP.sonserina).motto}</p>
         <div className="mt-3 flex flex-wrap items-center gap-4">
           <span className="font-title text-3xl text-white">{now.toLocaleTimeString('pt-BR')}</span>
           <span>{now.toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</span>
