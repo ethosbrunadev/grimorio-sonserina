@@ -1,0 +1,20 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+:root{--bg:#EEE8D5;--card:#F8F3E3;--ink:#101413;--mute:#4a4f4c;--em:#0B3D2E;--deep:#06251D;--gold:#7d6a30;--line:rgba(11,61,46,.28)}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#06251D;--card:#0d3326;--ink:#e8ebe6;--mute:#C0C0C0;--em:#1d6b50;--deep:#101413;--gold:#B49A5A;--line:rgba(180,154,90,.38)}
+body{@apply bg-bg text-ink font-body}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@layer components{
+  .card{@apply bg-card border border-line rounded p-4 min-w-0}
+  .btn{@apply bg-em text-white border border-gold rounded px-3 py-2 cursor-pointer}
+  .btn-ghost{@apply bg-transparent text-ink border-line}
+  .field{@apply bg-card border border-line rounded px-2 py-2 text-ink}
+  .row{@apply flex items-center gap-2 py-1.5 border-b border-dashed border-line flex-wrap}
+  .chip{@apply text-xs text-mute border border-line rounded-full px-2 whitespace-nowrap}
+}
+@keyframes slither{to{stroke-dashoffset:0}}
+.snake path{fill:none;stroke:#B49A5A;stroke-width:3;stroke-linecap:round;stroke-dasharray:900;stroke-dashoffset:900;animation:slither 9s ease-in-out infinite alternate}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.candle{animation:bob 5s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.snake path{stroke-dashoffset:0}}
