@@ -76,7 +76,7 @@ export default function Dashboard() {
         </section>
         <section className="card">
           <h2 className="mb-2 font-title text-gold">Próximos compromissos</h2>
-          {soon.length ? soon.map(x => <div className="row" key={i}><span className="chip">{x.date.slice(8)}/{x.date.slice(5, 7)}</span><span>{x.t}</span></div>) : <p className="text-mute">Nada agendado. Dê uma data a um dia no calendário e registre a primeira.</p>}
+          {soon.length ? soon.map(x => <div className="row" key={x.id}><span className="chip">{x.date.slice(8)}/{x.date.slice(5, 7)}</span><span>{x.t}</span></div>) : <p className="text-mute">Nada agendado. Dê uma data a uma tarefa.</p>}
         </section>
         <section className="card">
           <h2 className="mb-2 font-title text-gold">Conquistas</h2>
