@@ -1,3 +1,5 @@
+import type { HouseId } from './lib/houses'
+
 export type Kind = 'projeto' | 'mensal' | 'trimestral'
 export type Task = { id: string; t: string; date: string; done: boolean }
 export type Goal = { id: string; t: string; kind: Kind; progress: number; done: boolean }
@@ -6,6 +8,7 @@ export type Day = { top?: string[]; water?: number; mood?: string; ag?: Record<s
 export type State = {
   name: string
   theme: 'light' | 'dark'
+  house: HouseId
   tasks: Task[]
   goals: Goal[]
   c: Record<string, Rec[]> // coleções: fin, est, proj, gri, hab, ann
