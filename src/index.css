@@ -25,3 +25,6 @@ body{@apply bg-bg text-ink font-body}
 @keyframes bob{50%{transform:translateY(-6px)}}
 .candle{animation:bob 5s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.snake path{stroke-dashoffset:0}}
+/* Carrossel de casas: rolagem sem barra visível */
+.no-scrollbar{scrollbar-width:none}
+.no-scrollbar::-webkit-scrollbar{display:none}
